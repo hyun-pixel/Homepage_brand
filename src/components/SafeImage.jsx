@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-export function SafeImage({ fallbackLabel, className = '', ...props }) {
+export function SafeImage({ fallbackLabel, className = '', width = 1536, height = 1024, ...props }) {
   const [failed, setFailed] = useState(false)
 
   if (failed) {
@@ -12,5 +12,5 @@ export function SafeImage({ fallbackLabel, className = '', ...props }) {
     )
   }
 
-  return <img className={className} onError={() => setFailed(true)} {...props} />
+  return <img className={className} width={width} height={height} onError={() => setFailed(true)} {...props} />
 }

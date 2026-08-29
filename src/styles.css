@@ -32,7 +32,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 button, input, select, textarea { color: inherit; font: inherit; }
-button, a { -webkit-tap-highlight-color: transparent; }
+button, a { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 button { border: 0; }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
@@ -83,6 +83,7 @@ p { text-wrap: pretty; }
   mix-blend-mode: soft-light;
 }
 .section { position: relative; padding: clamp(92px, 10vw, 152px) max(24px, calc((100vw - 1400px) / 2)); }
+.section[id], .cinematic-hero[id] { scroll-margin-top: 96px; }
 .section-heading { max-width: 760px; margin-bottom: clamp(44px, 6vw, 80px); }
 .section-heading h2, .craft-core h2, .consultation-frame h2 {
   font: 650 clamp(2.25rem, 4.8vw, 4.8rem)/.98 var(--display);
@@ -175,7 +176,7 @@ p { text-wrap: pretty; }
 
 .site-header {
   position: fixed;
-  top: 12px;
+  top: max(12px, env(safe-area-inset-top));
   left: 50%;
   z-index: 50;
   display: grid;
@@ -247,7 +248,7 @@ p { text-wrap: pretty; }
   inset: 0;
   z-index: 60;
   display: flex;
-  padding: 24px;
+  padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
   flex-direction: column;
   background: #080a0d;
 }
@@ -611,6 +612,7 @@ p { text-wrap: pretty; }
   width: min(760px, 100%);
   max-height: calc(100dvh - 40px);
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: clamp(24px, 4vw, 42px);
   border: 1px solid var(--line-strong);
   border-radius: var(--panel);
@@ -654,6 +656,7 @@ p { text-wrap: pretty; }
 .cart-drawer {
   position: relative;
   z-index: 2;
+  overscroll-behavior: contain;
   display: flex;
   width: min(470px, 100%);
   height: 100dvh;
@@ -729,7 +732,7 @@ p { text-wrap: pretty; }
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 .field textarea { min-height: 112px; resize: vertical; }
-.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgb(230 106 44 / 14%); }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { border-color: var(--accent); box-shadow: 0 0 0 3px rgb(230 106 44 / 14%); }
 .field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--danger); }
 .field-error { color: var(--danger); font-size: .74rem; }
 .consultation-form .demo-note { margin: 0; }
@@ -776,13 +779,13 @@ p { text-wrap: pretty; }
   .section-heading { margin-bottom: 38px; }
   .section-heading h2, .craft-core h2, .consultation-frame h2 { font-size: clamp(2.15rem, 10vw, 3.5rem); }
   .eyebrow { margin-bottom: 14px; font-size: .66rem; }
-  .site-header { top: 8px; width: calc(100% - 16px); min-height: 58px; padding: 7px 8px 7px 13px; }
+  .site-header { top: max(8px, env(safe-area-inset-top)); width: calc(100% - 16px); min-height: 58px; padding: 7px 8px 7px 13px; }
   .brand-lockup img { width: 118px; }
   .brand-lockup span, .desktop-consultation, .sound-button__label { display: none; }
   .header-actions { gap: 6px; }
   .icon-button { width: 40px; height: 40px; }
   .sound-button { padding: 0; }
-  .mobile-menu { padding: 18px 16px 24px; }
+  .mobile-menu { padding: max(18px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); }
 
   .cinematic-hero { height: 180vh; }
   .hero-scene img { object-position: 52% 50%; }
@@ -858,7 +861,7 @@ p { text-wrap: pretty; }
     width: 100%;
     height: min(88dvh, 760px);
     margin-top: auto;
-    padding: 20px 16px;
+    padding: 20px 16px max(20px, env(safe-area-inset-bottom));
     border-top: 1px solid var(--line-strong);
     border-left: 0;
     border-radius: var(--card) var(--card) 0 0;

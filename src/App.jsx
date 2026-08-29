@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { CartDrawer } from './components/CartDrawer.jsx'
 import { CheckoutModal } from './components/CheckoutModal.jsx'
@@ -30,6 +30,8 @@ export default function App() {
     setToast(message)
     toastTimerRef.current = window.setTimeout(() => setToast(''), 2600)
   }, [])
+
+  useEffect(() => () => window.clearTimeout(toastTimerRef.current), [])
 
   const addToCart = (product, strap) => {
     setCartItems((items) => [

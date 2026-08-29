@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react'
 import {
   Cancel01Icon,
@@ -8,6 +8,7 @@ import {
   VolumeOffIcon,
 } from '@hugeicons/core-free-icons'
 import { Icon } from './Icon.jsx'
+import { useModalFocus } from '../hooks/useModalFocus.js'
 import logo from '../../assets/brand/flowax-logo.svg'
 
 const navigation = [
@@ -29,28 +30,19 @@ export function Header({
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const { scrollY } = useScroll()
+  const closeMenu = useCallback(() => setMenuOpen(false), [])
+  const menuRef = useModalFocus(menuOpen, closeMenu)
 
   useMotionValueEvent(scrollY, 'change', (value) => {
     const next = value > 34
     setScrolled((current) => (current === next ? current : next))
   })
 
-  useEffect(() => {
-    if (!menuOpen) return undefined
-    const previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    return () => {
-      document.body.style.overflow = previousOverflow
-    }
-  }, [menuOpen])
-
-  const closeMenu = () => setMenuOpen(false)
-
   return (
     <>
       <header className={`site-header ${scrolled ? 'site-header--scrolled' : ''}`}>
         <a className="brand-lockup" href="#home" aria-label="FLOWAX WATCHBOX 홈">
-          <img src={logo} alt="FLOWAX" />
+          <img src={logo} alt="FLOWAX" width="1100" height="300" />
           <span>WATCHBOX</span>
         </a>
 
@@ -92,6 +84,9 @@ export function Header({
             type="button"
             onClick={() => setMenuOpen(true)}
             aria-label="전체 메뉴 열기"
+            aria-haspopup="dialog"
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
           >
             <Icon icon={Menu01Icon} size={23} />
           </button>
@@ -101,7 +96,13 @@ export function Header({
       <AnimatePresence>
         {menuOpen && (
           <motion.div
+            id="mobile-menu"
             className="mobile-menu"
+            ref={menuRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label="전체 메뉴"
+            tabIndex="-1"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -109,7 +110,7 @@ export function Header({
           >
             <div className="mobile-menu__backdrop" aria-hidden="true" />
             <div className="mobile-menu__top">
-              <img src={logo} alt="FLOWAX" />
+              <img src={logo} alt="FLOWAX" width="1100" height="300" />
               <button className="icon-button" type="button" onClick={closeMenu} aria-label="전체 메뉴 닫기">
                 <Icon icon={Cancel01Icon} size={24} />
               </button>

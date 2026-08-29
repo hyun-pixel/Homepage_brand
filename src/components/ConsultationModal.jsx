@@ -10,6 +10,12 @@ const initialForm = {
   message: '',
 }
 
+const fieldIds = {
+  name: 'consultation-name',
+  contact: 'consultation-contact',
+  message: 'consultation-message',
+}
+
 export function ConsultationModal({ isOpen, onClose }) {
   const [form, setForm] = useState(initialForm)
   const [errors, setErrors] = useState({})
@@ -39,7 +45,11 @@ export function ConsultationModal({ isOpen, onClose }) {
     if (!form.message.trim()) nextErrors.message = '문의 내용을 입력해 주세요.'
 
     setErrors(nextErrors)
-    if (Object.keys(nextErrors).length > 0) return
+    if (Object.keys(nextErrors).length > 0) {
+      const firstError = Object.keys(nextErrors)[0]
+      window.requestAnimationFrame(() => document.getElementById(fieldIds[firstError])?.focus())
+      return
+    }
 
     setSubmitted(true)
   }
@@ -74,25 +84,27 @@ export function ConsultationModal({ isOpen, onClose }) {
               aria-invalid={Boolean(errors.name)}
               aria-describedby={errors.name ? 'name-error' : undefined}
             />
-            {errors.name && <p className="field-error" id="name-error">{errors.name}</p>}
+            {errors.name && <p className="field-error" id="name-error" aria-live="polite">{errors.name}</p>}
           </div>
           <div className="field">
             <label htmlFor="consultation-contact">연락처</label>
             <input
               id="consultation-contact"
               name="contact"
+              type="tel"
               value={form.contact}
               onChange={update}
               inputMode="tel"
               autoComplete="tel"
+              spellCheck={false}
               aria-invalid={Boolean(errors.contact)}
               aria-describedby={errors.contact ? 'contact-error' : undefined}
             />
-            {errors.contact && <p className="field-error" id="contact-error">{errors.contact}</p>}
+            {errors.contact && <p className="field-error" id="contact-error" aria-live="polite">{errors.contact}</p>}
           </div>
           <div className="field">
             <label htmlFor="consultation-model">관심 모델</label>
-            <select id="consultation-model" name="model" value={form.model} onChange={update}>
+            <select id="consultation-model" name="model" value={form.model} onChange={update} autoComplete="off">
               {products.map((product) => (
                 <option value={product.code} key={product.code}>
                   {product.code} {product.name}
@@ -102,7 +114,7 @@ export function ConsultationModal({ isOpen, onClose }) {
           </div>
           <div className="field">
             <label htmlFor="consultation-time">희망 연락 시간</label>
-            <select id="consultation-time" name="time" value={form.time} onChange={update}>
+            <select id="consultation-time" name="time" value={form.time} onChange={update} autoComplete="off">
               <option>오전 10시-오후 1시</option>
               <option>오후 1시-오후 4시</option>
               <option>오후 4시-오후 7시</option>
@@ -115,11 +127,12 @@ export function ConsultationModal({ isOpen, onClose }) {
               name="message"
               value={form.message}
               onChange={update}
+              autoComplete="off"
               rows="4"
               aria-invalid={Boolean(errors.message)}
               aria-describedby={errors.message ? 'message-error' : undefined}
             />
-            {errors.message && <p className="field-error" id="message-error">{errors.message}</p>}
+            {errors.message && <p className="field-error" id="message-error" aria-live="polite">{errors.message}</p>}
           </div>
           <p className="demo-note field--full">
             실제 기능 연결 전 개인정보 동의와 개인정보처리방침이 필요합니다.

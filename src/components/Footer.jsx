@@ -12,7 +12,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="site-footer__brand">
         <a className="brand-lockup brand-lockup--footer" href="#home" aria-label="FLOWAX WATCHBOX 홈">
-          <img src={logo} alt="FLOWAX" />
+          <img src={logo} alt="FLOWAX" width="1100" height="300" />
           <span>WATCHBOX</span>
         </a>
         <p>속도를 견디는 구조와 손끝에서 완성되는 기계적 정밀함.</p>
