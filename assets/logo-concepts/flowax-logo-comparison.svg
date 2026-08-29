@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="board-title board-desc">
+  <title id="board-title">FLOWAX WATCHBOX logo concept comparison</title>
+  <desc id="board-desc">A dark luxury presentation board comparing Apex Cut and Chicane Frame logo concepts in full lockup, header, and watch dial applications.</desc>
+  <defs>
+    <linearGradient id="board-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#080A0D"/>
+      <stop offset="0.58" stop-color="#0B0E12"/>
+      <stop offset="1" stop-color="#050608"/>
+    </linearGradient>
+    <linearGradient id="panel-a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#151A20"/>
+      <stop offset="1" stop-color="#0D1014"/>
+    </linearGradient>
+    <linearGradient id="panel-b" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#12171C"/>
+      <stop offset="1" stop-color="#0C0F13"/>
+    </linearGradient>
+    <linearGradient id="metal-a-board" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4F6F7"/>
+      <stop offset="0.36" stop-color="#AEB6BE"/>
+      <stop offset="0.68" stop-color="#E4E8EB"/>
+      <stop offset="1" stop-color="#818A94"/>
+    </linearGradient>
+    <linearGradient id="metal-b-board" x1="0" y1="0" x2="1" y2="0.85">
+      <stop offset="0" stop-color="#DDE2E6"/>
+      <stop offset="0.44" stop-color="#8B949D"/>
+      <stop offset="0.7" stop-color="#F0F2F4"/>
+      <stop offset="1" stop-color="#9EA7AF"/>
+    </linearGradient>
+    <radialGradient id="dial" cx="42%" cy="35%" r="72%">
+      <stop offset="0" stop-color="#262C31"/>
+      <stop offset="0.55" stop-color="#111418"/>
+      <stop offset="1" stop-color="#050607"/>
+    </radialGradient>
+    <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#000" flood-opacity="0.44"/>
+    </filter>
+    <filter id="dial-shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity="0.55"/>
+    </filter>
+    <mask id="cut-a-board">
+      <rect width="300" height="300" fill="#fff"/>
+      <path d="M179 132L208 132L197 163L168 163Z" fill="#000"/>
+    </mask>
+    <mask id="cut-b-board">
+      <rect width="300" height="300" fill="#fff"/>
+      <path d="M171 124L204 124L216 151L183 151Z" fill="#000"/>
+    </mask>
+
+    <g id="mark-a">
+      <g mask="url(#cut-a-board)" fill="url(#metal-a-board)">
+        <path d="M54 42H86V246H54Z"/>
+        <path d="M86 42H194L177 70H86Z"/>
+        <path d="M86 126H166L151 154H86Z"/>
+        <path d="M155 42H190L255 246H219Z"/>
+        <path d="M231 42H266L196 246H160Z"/>
+      </g>
+      <path d="M181 136H207L198 160H172Z" fill="#E66A2C"/>
+    </g>
+    <g id="mark-b">
+      <path d="M42 78V40H236" fill="none" stroke="#69727B" stroke-width="5"/>
+      <path d="M268 222V260H74" fill="none" stroke="#69727B" stroke-width="5"/>
+      <g mask="url(#cut-b-board)" fill="url(#metal-b-board)">
+        <path d="M66 64H103V237H66Z"/>
+        <path d="M103 64H183L164 96H103Z"/>
+        <path d="M103 127H164L148 159H103Z"/>
+        <path d="M149 64H188L257 237H216Z"/>
+        <path d="M225 64H266L196 237H155Z"/>
+      </g>
+      <path d="M174 129H205L213 147H182Z" fill="#E66A2C"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#board-bg)"/>
+  <path d="M100 56H198" stroke="#E66A2C" stroke-width="5"/>
+  <g font-family="Arial, Malgun Gothic, sans-serif" font-kerning="normal">
+    <text x="100" y="112" fill="#F3F5F6" font-size="46" font-weight="650" letter-spacing="-1">FLOWAX 로고 시안</text>
+    <text x="100" y="151" fill="#919AA3" font-size="19">FX 모노그램과 워드마크의 방향을 실제 적용 크기로 비교하세요.</text>
+    <text x="1500" y="108" fill="#69727B" font-size="15" font-weight="700" letter-spacing="4" text-anchor="end">BRAND STUDY 01</text>
+  </g>
+
+  <g filter="url(#soft-shadow)">
+    <rect x="100" y="198" width="660" height="708" rx="18" fill="url(#panel-a)" stroke="#2D343B"/>
+    <rect x="840" y="198" width="660" height="708" rx="18" fill="url(#panel-b)" stroke="#2D343B"/>
+  </g>
+
+  <g font-family="Arial, Malgun Gothic, sans-serif" font-kerning="normal">
+    <text x="144" y="250" fill="#E66A2C" font-size="15" font-weight="800" letter-spacing="5">A / APEX CUT</text>
+    <text x="716" y="250" fill="#E66A2C" font-size="13" font-weight="750" letter-spacing="3" text-anchor="end">RECOMMENDED</text>
+    <text x="144" y="290" fill="#F1F3F4" font-size="26" font-weight="650">빠르고 정제된 선형 구조</text>
+    <text x="144" y="322" fill="#8F98A1" font-size="16">코너의 에이펙스를 가르는 얇은 오렌지 절개가 핵심입니다.</text>
+
+    <text x="884" y="250" fill="#AEB6BE" font-size="15" font-weight="800" letter-spacing="5">B / CHICANE FRAME</text>
+    <text x="884" y="290" fill="#F1F3F4" font-size="26" font-weight="650">단단하고 기계적인 블록 구조</text>
+    <text x="884" y="322" fill="#8F98A1" font-size="16">시케인의 꺾임과 섀시 프레임을 쌓아 만든 인상입니다.</text>
+  </g>
+
+  <path d="M144 354H716" stroke="#272D33"/>
+  <path d="M884 354H1456" stroke="#272D33"/>
+
+  <g transform="translate(142 372) scale(0.72)">
+    <use href="#mark-a"/>
+    <g font-family="Arial, Helvetica, sans-serif" font-kerning="normal">
+      <text x="324" y="170" fill="url(#metal-a-board)" font-size="94" font-weight="700" letter-spacing="13" transform="skewX(-9)">FLOWAX</text>
+      <text x="337" y="218" fill="#AEB6BE" font-size="20" font-weight="600" letter-spacing="12">WATCHBOX</text>
+      <path d="M337 238H510" stroke="#E66A2C" stroke-width="4"/>
+    </g>
+  </g>
+
+  <g transform="translate(882 372) scale(0.72)">
+    <use href="#mark-b"/>
+    <g font-family="Arial, Helvetica, sans-serif" font-kerning="normal">
+      <text x="330" y="171" fill="url(#metal-b-board)" font-size="88" font-weight="800" letter-spacing="10">FLOWAX</text>
+      <text x="335" y="218" fill="#AEB6BE" font-size="20" font-weight="600" letter-spacing="12">WATCHBOX</text>
+      <path d="M335 239H395L410 227H472" fill="none" stroke="#E66A2C" stroke-width="4"/>
+    </g>
+  </g>
+
+  <g font-family="Arial, Malgun Gothic, sans-serif" font-kerning="normal">
+    <text x="144" y="606" fill="#6F7881" font-size="12" font-weight="750" letter-spacing="3">HEADER SCALE</text>
+    <text x="884" y="606" fill="#6F7881" font-size="12" font-weight="750" letter-spacing="3">HEADER SCALE</text>
+  </g>
+
+  <rect x="144" y="626" width="368" height="82" rx="8" fill="#090B0E" stroke="#20262C"/>
+  <g transform="translate(164 639) scale(0.22)">
+    <use href="#mark-a"/>
+    <text x="324" y="170" fill="url(#metal-a-board)" font-family="Arial, Helvetica, sans-serif" font-size="94" font-weight="700" letter-spacing="13" transform="skewX(-9)">FLOWAX</text>
+  </g>
+  <g font-family="Arial, Malgun Gothic, sans-serif" font-kerning="normal">
+    <text x="490" y="658" fill="#7B848C" font-size="10" letter-spacing="2" text-anchor="end">COLLECTION</text>
+    <text x="490" y="680" fill="#7B848C" font-size="10" letter-spacing="2" text-anchor="end">STORY</text>
+  </g>
+
+  <rect x="884" y="626" width="368" height="82" rx="8" fill="#090B0E" stroke="#20262C"/>
+  <g transform="translate(904 639) scale(0.22)">
+    <use href="#mark-b"/>
+    <text x="330" y="171" fill="url(#metal-b-board)" font-family="Arial, Helvetica, sans-serif" font-size="88" font-weight="800" letter-spacing="10">FLOWAX</text>
+  </g>
+  <g font-family="Arial, Malgun Gothic, sans-serif" font-kerning="normal">
+    <text x="1230" y="658" fill="#7B848C" font-size="10" letter-spacing="2" text-anchor="end">COLLECTION</text>
+    <text x="1230" y="680" fill="#7B848C" font-size="10" letter-spacing="2" text-anchor="end">STORY</text>
+  </g>
+
+  <g font-family="Arial, Malgun Gothic, sans-serif" font-kerning="normal">
+    <text x="144" y="758" fill="#6F7881" font-size="12" font-weight="750" letter-spacing="3">DIAL MARK</text>
+    <text x="884" y="758" fill="#6F7881" font-size="12" font-weight="750" letter-spacing="3">DIAL MARK</text>
+  </g>
+
+  <g filter="url(#dial-shadow)">
+    <circle cx="216" cy="828" r="61" fill="url(#dial)" stroke="#4D555D" stroke-width="3"/>
+    <circle cx="956" cy="828" r="61" fill="url(#dial)" stroke="#4D555D" stroke-width="3"/>
+  </g>
+  <g transform="translate(176 788) scale(0.27)">
+    <use href="#mark-a"/>
+  </g>
+  <g transform="translate(916 788) scale(0.27)">
+    <use href="#mark-b"/>
+  </g>
+  <g font-family="Arial, Malgun Gothic, sans-serif" font-kerning="normal">
+    <text x="306" y="812" fill="#F0F2F3" font-size="19" font-weight="700">높은 축소 가독성</text>
+    <text x="306" y="842" fill="#848D95" font-size="14">가벼운 선과 넓은 여백</text>
+    <text x="306" y="868" fill="#848D95" font-size="14">영상과 제품 위에서 선명함</text>
+
+    <text x="1046" y="812" fill="#F0F2F3" font-size="19" font-weight="700">강한 엠블럼 존재감</text>
+    <text x="1046" y="842" fill="#848D95" font-size="14">두꺼운 선과 구조적 인상</text>
+    <text x="1046" y="868" fill="#848D95" font-size="14">큰 각인과 패키지에 유리함</text>
+  </g>
+
+  <g font-family="Arial, Malgun Gothic, sans-serif" font-kerning="normal">
+    <text x="100" y="958" fill="#59616A" font-size="13" letter-spacing="2">FLOWAX WATCHBOX / INTERNAL CONCEPT BOARD</text>
+    <text x="1500" y="958" fill="#59616A" font-size="13" letter-spacing="2" text-anchor="end">2026</text>
+  </g>
+</svg>

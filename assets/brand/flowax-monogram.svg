@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="28 20 260 250" role="img" aria-labelledby="title desc">
+  <title id="title">FLOWAX FX monogram</title>
+  <desc id="desc">The approved Apex Cut FX monogram in brushed silver with an orange intersection cut.</desc>
+  <defs>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F4F6F7"/>
+      <stop offset="0.36" stop-color="#AEB6BE"/>
+      <stop offset="0.68" stop-color="#E4E8EB"/>
+      <stop offset="1" stop-color="#818A94"/>
+    </linearGradient>
+    <mask id="fx-cut">
+      <rect width="300" height="300" fill="#fff"/>
+      <path d="M179 132L208 132L197 163L168 163Z" fill="#000"/>
+    </mask>
+  </defs>
+
+  <g mask="url(#fx-cut)" fill="url(#metal)">
+    <path d="M54 42H86V246H54Z"/>
+    <path d="M86 42H194L177 70H86Z"/>
+    <path d="M86 126H166L151 154H86Z"/>
+    <path d="M155 42H190L255 246H219Z"/>
+    <path d="M231 42H266L196 246H160Z"/>
+  </g>
+  <path d="M181 136H207L198 160H172Z" fill="#E66A2C"/>
+</svg>
