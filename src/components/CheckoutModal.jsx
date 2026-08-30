@@ -1,8 +1,8 @@
-import { formatPrice } from '../data.js'
+import { formatPrice, getConfiguredPrice } from '../data.js'
 import { ModalShell } from './ModalShell.jsx'
 
 export function CheckoutModal({ isOpen, items, onClose }) {
-  const total = items.reduce((sum, item) => sum + item.product.price, 0)
+  const total = items.reduce((sum, item) => sum + getConfiguredPrice(item.product, item.strap), 0)
 
   return (
     <ModalShell
@@ -17,7 +17,7 @@ export function CheckoutModal({ isOpen, items, onClose }) {
           <div key={item.id}>
             <span>{item.product.code} {item.product.name}</span>
             <p>{item.strap.name}</p>
-            <strong>{formatPrice(item.product.price)}</strong>
+            <strong>{formatPrice(getConfiguredPrice(item.product, item.strap))}</strong>
           </div>
         ))}
       </div>

@@ -3,7 +3,7 @@ import { formatPrice, straps } from '../data.js'
 import { ModalShell } from './ModalShell.jsx'
 import { SafeImage } from './SafeImage.jsx'
 
-export function ProductModal({ product, onClose, onAddToCart }) {
+export function ProductModal({ product, onClose, onAddToCart, onViewDetails }) {
   const [selectedStrap, setSelectedStrap] = useState(straps[0])
 
   useEffect(() => {
@@ -45,19 +45,37 @@ export function ProductModal({ product, onClose, onAddToCart }) {
                     aria-pressed={selectedStrap.id === strap.id}
                   >
                     <strong>{strap.name}</strong>
-                    <span>{strap.detail}</span>
+                    <span className="strap-option__detail">{strap.detail}</span>
+                    <span className="strap-option__price">
+                      {strap.priceDelta ? '+' + formatPrice(strap.priceDelta) : '기본 포함'}
+                    </span>
                   </button>
                 ))}
               </div>
             </fieldset>
-            <p className="demo-note">상세 페이지 준비 중. 현재 선택은 이 브라우저 세션에서만 유지됩니다.</p>
-            <button
-              className="button button--accent button--wide"
-              type="button"
-              onClick={() => onAddToCart(product, selectedStrap)}
-            >
-              데모 장바구니에 담기
-            </button>
+            <p className="demo-note">
+              {product.detailPath
+                ? 'APEX의 구조와 스트랩을 상세 페이지에서 확인할 수 있습니다.'
+                : '상세 페이지 준비 중. 현재 선택은 이 브라우저 세션에서만 유지됩니다.'}
+            </p>
+            <div className="product-modal__actions">
+              {product.detailPath && (
+                <button
+                  className="button button--outline button--wide"
+                  type="button"
+                  onClick={() => onViewDetails(product)}
+                >
+                  APEX 자세히 보기
+                </button>
+              )}
+              <button
+                className="button button--accent button--wide"
+                type="button"
+                onClick={() => onAddToCart(product, selectedStrap)}
+              >
+                데모 장바구니에 담기
+              </button>
+            </div>
           </div>
         </div>
       )}

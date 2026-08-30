@@ -7,6 +7,16 @@ import midnightImage from '../assets/products/collection/fx-n06-midnight.webp'
 import ignitionImage from '../assets/cinematic-scroll/scene-01-ignition.webp'
 import velocityImage from '../assets/cinematic-scroll/scene-02-velocity.webp'
 import brakingImage from '../assets/cinematic-scroll/scene-03-braking.webp'
+import apexDetailHero from '../assets/products/apex/detail/fx-c01-apex-detail-hero.webp'
+import apexDetailExploded from '../assets/products/apex/detail/fx-c01-apex-detail-exploded.webp'
+import apexDetailMovement from '../assets/products/apex/detail/fx-c01-apex-detail-movement.webp'
+import apexTitaniumMacro from '../assets/products/apex/detail/fx-c01-apex-detail-titanium-macro.webp'
+import apexCarbonMacro from '../assets/products/apex/detail/fx-c01-apex-detail-carbon-macro.webp'
+import apexCockpit from '../assets/products/apex/detail/fx-c01-apex-detail-cockpit.webp'
+import apexNightPit from '../assets/products/apex/detail/fx-c01-apex-detail-night-pit.webp'
+import apexStrapFkm from '../assets/products/apex/detail/fx-c01-apex-detail-strap-fkm.webp'
+import apexStrapAlcantara from '../assets/products/apex/detail/fx-c01-apex-detail-strap-alcantara.webp'
+import apexStrapTitanium from '../assets/products/apex/detail/fx-c01-apex-detail-strap-titanium.webp'
 
 export const heroScenes = {
   ignition: ignitionImage,
@@ -16,9 +26,30 @@ export const heroScenes = {
 }
 
 export const straps = [
-  { id: 'fkm', name: 'FKM 러버', detail: '고온과 습기에 강한 서킷 중심 스트랩' },
-  { id: 'titanium', name: '티타늄 브레이슬릿', detail: '가볍고 단단한 데일리 메탈 옵션' },
-  { id: 'alcantara', name: '알칸타라', detail: '레이싱 콕핏의 촉감을 살린 옵션' },
+  {
+    id: 'fkm',
+    name: '블랙 FKM 러버',
+    shortName: 'FKM 러버',
+    detail: '고온과 습기에 강한 서킷 중심 스트랩',
+    priceDelta: 0,
+    image: apexStrapFkm,
+  },
+  {
+    id: 'alcantara',
+    name: '블랙 알칸타라',
+    shortName: '알칸타라',
+    detail: '레이싱 콕핏의 촉감을 살린 스웨이드 옵션',
+    priceDelta: 240000,
+    image: apexStrapAlcantara,
+  },
+  {
+    id: 'titanium',
+    name: '티타늄 브레이슬릿',
+    shortName: '티타늄',
+    detail: '외골격과 이어지는 그레이드 5 티타늄 링크',
+    priceDelta: 780000,
+    image: apexStrapTitanium,
+  },
 ]
 
 export const products = [
@@ -31,6 +62,7 @@ export const products = [
     description: '코너의 정점을 겨냥한 정밀한 서킷 크로노그래프',
     image: apexImage,
     objectPosition: '50% 48%',
+    detailPath: '/products/fx-c01-apex',
   },
   {
     code: 'FX-R02',
@@ -163,3 +195,54 @@ export const experienceItems = [
 ]
 
 export const formatPrice = (value) => `${new Intl.NumberFormat('ko-KR').format(value)}원`
+
+export const getConfiguredPrice = (product, strap) => product.price + (strap?.priceDelta || 0)
+
+export const apexDetailImages = {
+  hero: apexDetailHero,
+  exploded: apexDetailExploded,
+  movement: apexDetailMovement,
+  titaniumMacro: apexTitaniumMacro,
+  carbonMacro: apexCarbonMacro,
+  cockpit: apexCockpit,
+  nightPit: apexNightPit,
+}
+
+export const apexAnatomy = [
+  {
+    id: 'titanium',
+    title: '티타늄 외골격',
+    copy: '그레이드 5 티타늄 브리지가 충격을 분산하고 케이스의 윤곽을 보호합니다.',
+    x: 38,
+    y: 27,
+  },
+  {
+    id: 'carbon',
+    title: '포지드 카본 베젤',
+    copy: '불규칙한 카본 섬유를 압축해 질량을 덜어내고 각 제품에 고유한 표면을 만듭니다.',
+    x: 62,
+    y: 34,
+  },
+  {
+    id: 'pushers',
+    title: '보호형 크로노 푸셔',
+    copy: '가드와 조작부를 한 구조로 묶어 측면 충격과 의도하지 않은 작동을 줄였습니다.',
+    x: 75,
+    y: 57,
+  },
+  {
+    id: 'dial',
+    title: '부분 오픈워크 다이얼',
+    copy: '시간 표시의 선명함을 유지하면서 크로노그래프 구동부의 깊이를 드러냅니다.',
+    x: 49,
+    y: 55,
+  },
+]
+
+export const apexSpecs = [
+  { label: '파워리저브', value: '72시간', note: '주말을 넘기는 동력 저장' },
+  { label: '진동수', value: '4Hz', note: '초당 8번의 안정적인 진동' },
+  { label: '크로노그래프', value: '컬럼 휠', note: '명확한 푸셔 작동감' },
+  { label: '동력 전달', value: '버티컬 클러치', note: '계측 시작 시 바늘 떨림 억제' },
+  { label: '와인딩', value: '티타늄 로터', note: '낮은 질량과 빠른 반응' },
+]

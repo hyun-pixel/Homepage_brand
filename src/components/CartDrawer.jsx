@@ -1,17 +1,21 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { Cancel01Icon, ShoppingBag02Icon } from '@hugeicons/core-free-icons'
-import { formatPrice } from '../data.js'
+import { formatPrice, getConfiguredPrice } from '../data.js'
 import { useModalFocus } from '../hooks/useModalFocus.js'
 import { Icon } from './Icon.jsx'
 import { SafeImage } from './SafeImage.jsx'
 
-export function CartDrawer({ isOpen, items, onClose, onRemove, onCheckout }) {
+export function CartDrawer({ isOpen, items, onClose, onRemove, onCheckout, onGoToCollection }) {
   const drawerRef = useModalFocus(isOpen, onClose)
-  const total = items.reduce((sum, item) => sum + item.product.price, 0)
+  const total = items.reduce((sum, item) => sum + getConfiguredPrice(item.product, item.strap), 0)
 
   const goToCollection = () => {
     onClose()
     window.setTimeout(() => {
+      if (onGoToCollection) {
+        onGoToCollection()
+        return
+      }
       document.querySelector('#collection')?.scrollIntoView({ behavior: 'smooth' })
     }, 30)
   }
@@ -74,7 +78,7 @@ export function CartDrawer({ isOpen, items, onClose, onRemove, onCheckout }) {
                         <span>{item.product.code}</span>
                         <h3>{item.product.name}</h3>
                         <p>{item.strap.name}</p>
-                        <strong>{formatPrice(item.product.price)}</strong>
+                        <strong>{formatPrice(getConfiguredPrice(item.product, item.strap))}</strong>
                       </div>
                       <button className="cart-item__remove" type="button" onClick={() => onRemove(item.id)}>
                         삭제
