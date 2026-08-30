@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { AnimatePresence, motion } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { ArrowRight01Icon } from '@hugeicons/core-free-icons'
 import { experienceItems } from '../data.js'
 import { Icon } from './Icon.jsx'
@@ -7,6 +7,7 @@ import { SafeImage } from './SafeImage.jsx'
 
 export function ExperienceBento() {
   const [selected, setSelected] = useState(experienceItems[0])
+  const reduceMotion = useReducedMotion()
 
   return (
     <section className="section experience-section" id="experience">
@@ -20,13 +21,9 @@ export function ExperienceBento() {
       <div className="experience-layout">
         <div className="experience-grid">
           {experienceItems.map((item, index) => (
-            <motion.article
-              className={`experience-card experience-card--${index + 1}`}
+            <article
+              className={'experience-card experience-card--' + (index + 1) + (selected.id === item.id ? ' experience-card--selected' : '')}
               key={item.id}
-              initial={{ clipPath: 'inset(0 0 100% 0)', opacity: 0.4 }}
-              whileInView={{ clipPath: 'inset(0 0 0% 0)', opacity: 1 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.75, delay: index * 0.08, ease: [0.22, 0.68, 0, 1] }}
             >
               <SafeImage
                 src={item.image}
@@ -47,30 +44,51 @@ export function ExperienceBento() {
               >
                 <span />
               </button>
-            </motion.article>
+            </article>
           ))}
         </div>
 
         <div className="experience-detail" aria-live="polite">
-          <AnimatePresence mode="wait">
+          <AnimatePresence initial={false}>
             <motion.div
+              className="experience-detail__media"
+              key={selected.id + '-media'}
+              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 1.035 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: reduceMotion ? 0.12 : 0.32, ease: [0.23, 1, 0.32, 1] }}
+              aria-hidden="true"
+            >
+              <SafeImage
+                src={selected.image}
+                alt=""
+                fallbackLabel={selected.title}
+                loading="lazy"
+                style={{ objectPosition: selected.position }}
+              />
+            </motion.div>
+          </AnimatePresence>
+          <div className="experience-detail__scrim" aria-hidden="true" />
+
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              className="experience-detail__content"
               key={selected.id}
-              initial={{ opacity: 0, y: 12 }}
+              initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.24 }}
+              exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+              transition={{ duration: reduceMotion ? 0.12 : 0.24 }}
             >
               <span>SELECTED DETAIL</span>
               <h3>{selected.title}</h3>
               <p>{selected.copy}</p>
-              <button
+              <a
                 className="text-link"
-                type="button"
-                onClick={() => document.querySelector('#collection')?.scrollIntoView({ behavior: 'smooth' })}
+                href="#collection"
               >
                 컬렉션에서 확인
                 <Icon icon={ArrowRight01Icon} size={17} />
-              </button>
+              </a>
             </motion.div>
           </AnimatePresence>
         </div>

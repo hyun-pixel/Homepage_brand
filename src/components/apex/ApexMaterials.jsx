@@ -18,7 +18,11 @@ export function ApexMaterials() {
           <span>소재보다 중요한 것은</span>
           <span>소재를 다루는 방식입니다.</span>
         </h2>
-        <p>티타늄은 구조를 만들고, 포지드 카본은 질량을 덜어냅니다. 서로 다른 표면은 하나의 외골격 안에서 이어집니다.</p>
+        <p>
+          티타늄은 구조를 만들고, 포지드 카본은 질량을 덜어냅니다.
+          <br />
+          서로 다른 표면은 하나의 외골격 안에서 이어집니다.
+        </p>
       </div>
 
       <div className="apex-materials__grid">

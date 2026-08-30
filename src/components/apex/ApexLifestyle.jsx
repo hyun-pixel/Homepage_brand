@@ -58,7 +58,11 @@ export function ApexLifestyle() {
           </div>
           <figcaption>
             <h3>레이스가 끝난 뒤에도 남는 균형.</h3>
-            <p>기술적인 구조와 절제된 색상이 피트 밖의 일상까지 자연스럽게 이어집니다.</p>
+            <p>
+              기술적인 구조와 절제된 색상이 피트 밖의
+              <br />
+              일상까지 자연스럽게 이어집니다.
+            </p>
           </figcaption>
         </motion.figure>
       </div>
